@@ -1,0 +1,7 @@
+Test,Min_P_Value,Result
+D_L_REAL_IMPORTS → D_L_EXRATE,0.02387524462625055,Reject H0 - Granger causes
+D_L_REAL_IMPORTS → D_L_USCPI,0.316112037175672,Fail to reject H0 - No Granger causality
+D_L_EXRATE → D_L_REAL_IMPORTS,0.001262821366661552,Reject H0 - Granger causes
+D_L_EXRATE → D_L_USCPI,0.2777243065984184,Fail to reject H0 - No Granger causality
+D_L_USCPI → D_L_REAL_IMPORTS,0.10651254640971833,Fail to reject H0 - No Granger causality
+D_L_USCPI → D_L_EXRATE,0.21911397982876477,Fail to reject H0 - No Granger causality

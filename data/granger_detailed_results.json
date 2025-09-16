@@ -1,0 +1,62 @@
+{
+  "D_L_REAL_IMPORTS \u2192 D_L_EXRATE": {
+    "p_values": [
+      0.02387524462625055,
+      0.0297193989848953,
+      0.12525481127034482,
+      0.24474997837064413
+    ],
+    "min_p_value": 0.02387524462625055,
+    "result": "Reject H0 - Granger causes"
+  },
+  "D_L_REAL_IMPORTS \u2192 D_L_USCPI": {
+    "p_values": [
+      0.711041504678228,
+      0.7492156276996432,
+      0.6506846083925366,
+      0.316112037175672
+    ],
+    "min_p_value": 0.316112037175672,
+    "result": "Fail to reject H0 - No Granger causality"
+  },
+  "D_L_EXRATE \u2192 D_L_REAL_IMPORTS": {
+    "p_values": [
+      0.6401953912362689,
+      0.44989865242330174,
+      0.001262821366661552,
+      0.032296571806563014
+    ],
+    "min_p_value": 0.001262821366661552,
+    "result": "Reject H0 - Granger causes"
+  },
+  "D_L_EXRATE \u2192 D_L_USCPI": {
+    "p_values": [
+      0.8861429905111599,
+      0.9223259353947435,
+      0.2777243065984184,
+      0.38492203979096407
+    ],
+    "min_p_value": 0.2777243065984184,
+    "result": "Fail to reject H0 - No Granger causality"
+  },
+  "D_L_USCPI \u2192 D_L_REAL_IMPORTS": {
+    "p_values": [
+      0.44353591621673294,
+      0.10651254640971833,
+      0.19333075924611734,
+      0.3032589261845228
+    ],
+    "min_p_value": 0.10651254640971833,
+    "result": "Fail to reject H0 - No Granger causality"
+  },
+  "D_L_USCPI \u2192 D_L_EXRATE": {
+    "p_values": [
+      0.21911397982876477,
+      0.234803906320116,
+      0.3874842719645375,
+      0.5291202541267984
+    ],
+    "min_p_value": 0.21911397982876477,
+    "result": "Fail to reject H0 - No Granger causality"
+  }
+}
