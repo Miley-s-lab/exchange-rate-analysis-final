@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Variance Decomposition Analysis for VAR Model
+Variance Decomposition Analysis
 """
 
 import pandas as pd

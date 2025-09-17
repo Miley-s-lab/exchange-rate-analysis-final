@@ -1,15 +1,6 @@
 #!/usr/bin/env python3
 """
-准备分析数据：合并季度数据并计算对数变量
-
-输入文件：
-- real_quarterly_imports.csv → REAL_IMPORTS
-- DEXCHUS.csv → EXRATE  
-- CPIAUCSL_NBD20170101.csv → USCPI
-
-输出变量：
-- 原始变量：REAL_IMPORTS, EXRATE, USCPI
-- 对数变量：L_REAL_IMPORTS, L_EXRATE, L_USCPI
+Data Preparation Script
 """
 
 import pandas as pd
@@ -17,115 +8,125 @@ import numpy as np
 from pathlib import Path
 
 def prepare_analysis_data():
-    """准备分析数据"""
+    """Prepare analysis data"""
+    print("Reading data files...")
     
-    print("正在读取数据文件...")
+    # 1. Read real import data
+    print("Reading real import data...")
+    try:
+        real_df = pd.read_csv('data/real_quarterly_imports.csv')
+        print(f"Real import data shape: {real_df.shape}")
+    except Exception as e:
+        print(f"Error reading real import data: {e}")
+        return None
     
-    # 1. 读取实际进口数据
-    print("读取实际进口数据...")
-    real_df = pd.read_csv('data/real_quarterly_imports.csv')
-    real_df = real_df[['Quarter', 'Real_Imports']].copy()
-    real_df.rename(columns={'Real_Imports': 'REAL_IMPORTS'}, inplace=True)
-    print(f"实际进口数据形状: {real_df.shape}")
+    # 2. Read exchange rate data
+    print("Reading exchange rate data...")
+    try:
+        fx_df = pd.read_csv('data/DEXCHUS.csv')
+        # Convert DATE column to datetime
+        fx_df['DATE'] = pd.to_datetime(fx_df['DATE'])
+        # Convert DEXCHUS to numeric
+        fx_df['DEXCHUS'] = pd.to_numeric(fx_df['DEXCHUS'], errors='coerce')
+        print(f"Exchange rate data shape: {fx_df.shape}")
+    except Exception as e:
+        print(f"Error reading exchange rate data: {e}")
+        return None
     
-    # 2. 读取汇率数据
-    print("读取汇率数据...")
-    fx_df = pd.read_csv('data/DEXCHUS.csv')
-    fx_df['observation_date'] = pd.to_datetime(fx_df['observation_date'])
-    fx_df['Quarter'] = fx_df['observation_date'].dt.to_period('Q').astype(str)
-    fx_df = fx_df[['Quarter', 'DEXCHUS']].copy()
-    fx_df.rename(columns={'DEXCHUS': 'EXRATE'}, inplace=True)
-    print(f"汇率数据形状: {fx_df.shape}")
+    # 3. Read CPI data
+    print("Reading CPI data...")
+    try:
+        cpi_df = pd.read_csv('data/CPIAUCSL_NBD20170101.csv')
+        # Convert DATE column to datetime
+        cpi_df['DATE'] = pd.to_datetime(cpi_df['DATE'])
+        # Convert CPIAUCSL to numeric
+        cpi_df['CPIAUCSL'] = pd.to_numeric(cpi_df['CPIAUCSL'], errors='coerce')
+        print(f"CPI data shape: {cpi_df.shape}")
+    except Exception as e:
+        print(f"Error reading CPI data: {e}")
+        return None
     
-    # 3. 读取CPI数据
-    print("读取CPI数据...")
-    cpi_df = pd.read_csv('data/CPIAUCSL_NBD20170101.csv')
-    cpi_df['observation_date'] = pd.to_datetime(cpi_df['observation_date'])
-    cpi_df['Quarter'] = cpi_df['observation_date'].dt.to_period('Q').astype(str)
-    cpi_df = cpi_df[['Quarter', 'CPIAUCSL_NBD20170101']].copy()
-    cpi_df.rename(columns={'CPIAUCSL_NBD20170101': 'USCPI'}, inplace=True)
-    print(f"CPI数据形状: {cpi_df.shape}")
+    # 4. Merge data
+    print("\nMerging data...")
+    try:
+        # Merge real imports with exchange rate
+        merged_df = pd.merge(real_df, fx_df, left_on='Quarter', right_on='DATE', how='left')
+        # Merge with CPI
+        merged_df = pd.merge(merged_df, cpi_df, left_on='Quarter', right_on='DATE', how='left')
+        
+        print(f"Merged data shape: {merged_df.shape}")
+        print(f"Quarter range: {merged_df['Quarter'].min()} to {merged_df['Quarter'].max()}")
+    except Exception as e:
+        print(f"Error merging data: {e}")
+        return None
     
-    # 4. 合并数据
-    print("\n正在合并数据...")
-    merged_df = real_df.merge(fx_df, on='Quarter', how='inner')
-    merged_df = merged_df.merge(cpi_df, on='Quarter', how='inner')
+    # 5. Calculate log variables
+    print("\nCalculating log variables...")
+    print("Formula: L_VARIABLE = ln(VARIABLE)")
     
-    print(f"合并后数据形状: {merged_df.shape}")
-    print(f"季度范围: {merged_df['Quarter'].min()} 至 {merged_df['Quarter'].max()}")
-    
-    # 5. 计算对数变量
-    print("\n正在计算对数变量...")
-    print("公式: L_VARIABLE = ln(VARIABLE)")
-    
+    # Calculate log variables
     merged_df['L_REAL_IMPORTS'] = np.log(merged_df['REAL_IMPORTS'])
-    merged_df['L_EXRATE'] = np.log(merged_df['EXRATE'])
-    merged_df['L_USCPI'] = np.log(merged_df['USCPI'])
+    merged_df['L_EXRATE'] = np.log(merged_df['DEXCHUS'])
+    merged_df['L_USCPI'] = np.log(merged_df['CPIAUCSL'])
     
-    # 6. 选择最终变量
-    final_df = merged_df[['Quarter', 'REAL_IMPORTS', 'EXRATE', 'USCPI', 
-                         'L_REAL_IMPORTS', 'L_EXRATE', 'L_USCPI']].copy()
+    # 6. Select final variables
+    final_vars = ['Quarter', 'REAL_IMPORTS', 'EXRATE', 'USCPI', 
+                  'L_REAL_IMPORTS', 'L_EXRATE', 'L_USCPI']
+    final_df = merged_df[final_vars].copy()
     
-    # 按季度排序
+    # Sort by quarter
     final_df = final_df.sort_values('Quarter')
     
-    print(f"\n最终数据形状: {final_df.shape}")
-    print(f"变量列表: {list(final_df.columns)}")
+    print(f"\nFinal data shape: {final_df.shape}")
+    print(f"Variable list: {list(final_df.columns)}")
     
-    # 显示前10行
-    print(f"\n前10行数据:")
-    print(final_df.head(10))
+    # Show first 10 rows
+    print(f"\nFirst 10 rows of data:")
+    print(final_df.head(10).to_string(index=False))
     
-    # 显示最后10行
-    print(f"\n最后10行数据:")
-    print(final_df.tail(10))
+    # Show last 10 rows
+    print(f"\nLast 10 rows of data:")
+    print(final_df.tail(10).to_string(index=False))
     
-    # 7. 保存结果
+    # 7. Save results
     output_file = 'data/analysis_data.xlsx'
-    final_df.to_excel(output_file, index=False, sheet_name='Analysis_Data')
-    print(f"\n✅ 分析数据已保存到: {output_file}")
+    final_df.to_excel(output_file, index=False)
+    print(f"\nAnalysis data saved to: {output_file}")
     
-    # 也保存为CSV格式
+    # Save as CSV format
     csv_file = 'data/analysis_data.csv'
-    final_df.to_csv(csv_file, index=False, encoding='utf-8')
-    print(f"✅ 分析数据已保存到: {csv_file}")
+    final_df.to_csv(csv_file, index=False)
+    print(f"Analysis data saved to: {csv_file}")
     
-    # 8. 数据统计
-    print(f"\n数据统计:")
-    print(f"观测值数量: {len(final_df)}")
-    print(f"时间跨度: {final_df['Quarter'].min()} 至 {final_df['Quarter'].max()}")
+    # 8. Data statistics
+    print(f"\nData statistics:")
+    print(f"Number of observations: {len(final_df)}")
+    print(f"Time span: {final_df['Quarter'].min()} to {final_df['Quarter'].max()}")
     
-    print(f"\n原始变量统计:")
+    print(f"\nOriginal variable statistics:")
     print(final_df[['REAL_IMPORTS', 'EXRATE', 'USCPI']].describe())
     
-    print(f"\n对数变量统计:")
+    print(f"\nLog variable statistics:")
     print(final_df[['L_REAL_IMPORTS', 'L_EXRATE', 'L_USCPI']].describe())
     
     return final_df
 
 def main():
-    """主函数"""
-    print("=" * 60)
-    print("准备分析数据")
-    print("=" * 60)
+    """Main function"""
+    print("Prepare Analysis Data")
+    print("=" * 30)
     
     try:
         result = prepare_analysis_data()
-        
         if result is not None:
-            print("\n" + "=" * 60)
-            print("数据准备完成！")
-            print("=" * 60)
-            print("包含变量:")
-            print("- 原始变量: REAL_IMPORTS, EXRATE, USCPI")
-            print("- 对数变量: L_REAL_IMPORTS, L_EXRATE, L_USCPI")
+            print("Data preparation completed!")
+            print("Included variables:")
+            print("- Original variables: REAL_IMPORTS, EXRATE, USCPI")
+            print("- Log variables: L_REAL_IMPORTS, L_EXRATE, L_USCPI")
         else:
-            print("\n❌ 数据准备失败")
-            
+            print("\nData preparation failed")
     except Exception as e:
-        print(f"\n❌ 错误: {e}")
-        import traceback
-        traceback.print_exc()
+        print(f"\nError: {e}")
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()

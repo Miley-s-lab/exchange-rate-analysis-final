@@ -1,31 +1,64 @@
-# 人民币汇率和CPI对出口影响分析项目
+# Exchange Rate and CPI Impact on Export Analysis Project
 
-## 项目概述
-研究人民币/美元汇率和美国CPI对中国电子产品出口的影响
+## Project Overview
+Research on the impact of RMB/USD exchange rate and US CPI on Chinese electronics exports
 
-## 已完成的工作
+## Completed Work
 
-### 1. 数据准备
-- ✅ 月度进口数据转季度数据 (`convert_imports_data.py`)
-- ✅ 计算实际进口数据 (`calculate_real_imports.py`)
-- ✅ 合并数据并计算对数变量 (`prepare_analysis_data.py`)
+### 1. Data Preparation
+- ✅ Monthly import data to quarterly conversion (`convert_imports_data.py`)
+- ✅ Real import data calculation (`calculate_real_imports.py`)
+- ✅ Data merging and log variable calculation (`prepare_analysis_data.py`)
 
-### 2. 数据文件
-- `data/quarterly_imports.csv` - 名义季度进口数据
-- `data/real_quarterly_imports.csv` - 实际季度进口数据
-- `data/analysis_data.csv` - 最终分析数据
+### 2. Data Files
+- `data/quarterly_imports.csv` - Nominal quarterly import data
+- `data/real_quarterly_imports.csv` - Real quarterly import data
+- `data/analysis_data.csv` - Final analysis data
 
-### 3. 变量说明
-- **原始变量**: REAL_IMPORTS, EXRATE, USCPI
-- **对数变量**: L_REAL_IMPORTS, L_EXRATE, L_USCPI
+### 3. Variable Description
+- **Original Variables**: REAL_IMPORTS, EXRATE, USCPI
+- **Log Variables**: L_REAL_IMPORTS, L_EXRATE, L_USCPI
 
-### 4. 下一步计划
-- 平稳性检验
-- VAR模型构建
-- ARIMA模型分析
-- LSTM深度学习模型
+### 4. Analysis Scripts
+- `lstm_analysis.py` - LSTM neural network analysis
+- `irf_analysis.py` - Impulse response function analysis
+- `granger_causality_test.py` - Granger causality test
+- `complete_model_comparison.py` - Complete model comparison
+- `scenario_analysis.py` - Policy scenario analysis
+- `complete_cointegration_tests.py` - Cointegration tests
+- `unit_root_tests.py` - Unit root tests
+- `variance_decomposition_analysis.py` - Variance decomposition analysis
+- `compare_trade_data.py` - Trade data comparison
+- `prepare_analysis_data.py` - Data preparation
 
-## 脚本说明
-- `convert_imports_data.py` - 月度转季度数据
-- `calculate_real_imports.py` - 计算实际进口
-- `prepare_analysis_data.py` - 准备分析数据
+### 5. Generated Visualizations
+- LSTM training history and predictions
+- Impulse response function analysis
+- Granger causality analysis
+- Model performance comparisons
+- Policy scenario simulations
+
+## Project Structure
+```
+exchange-rate-analysis/
+├── data/                          # Data files
+│   ├── analysis_data.csv         # Main analysis dataset
+│   ├── *.png                     # Generated visualizations
+│   └── *.csv                     # Raw and processed data
+├── scripts/                      # Utility scripts
+│   └── monthly_to_quarterly.py   # Data conversion tool
+├── *.py                          # Main analysis scripts
+└── README.md                     # Project documentation
+```
+
+## Usage
+1. Run `prepare_analysis_data.py` to prepare the dataset
+2. Execute individual analysis scripts as needed
+3. View generated visualizations in the `data/` folder
+4. Check CSV results for detailed numerical outputs
+
+## Requirements
+- Python 3.9+
+- TensorFlow 2.20.0+
+- pandas, numpy, matplotlib, seaborn
+- statsmodels, scikit-learn

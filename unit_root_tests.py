@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """
-Augmented Dickey-Fuller (ADF) Unit Root Tests
-Testing for stationarity in log-level and first-difference sequences
+Unit Root Tests
 """
 
 import pandas as pd
@@ -54,10 +53,10 @@ def perform_adf_tests():
         
         # Decision
         if p_value < 0.05:
-            print("✅ Result: Reject H0 - Series is STATIONARY")
+            print("Result: Reject H0 - Series is STATIONARY")
             decision = "Stationary"
         else:
-            print("❌ Result: Fail to reject H0 - Series is NON-STATIONARY")
+            print("Result: Fail to reject H0 - Series is NON-STATIONARY")
             decision = "Non-stationary"
         
         log_level_results[var] = {
@@ -108,10 +107,10 @@ def perform_adf_tests():
         
         # Decision
         if p_value < 0.05:
-            print("✅ Result: Reject H0 - Series is STATIONARY")
+            print("Result: Reject H0 - Series is STATIONARY")
             decision = "Stationary"
         else:
-            print("❌ Result: Fail to reject H0 - Series is NON-STATIONARY")
+            print("Result: Fail to reject H0 - Series is NON-STATIONARY")
             decision = "Non-stationary"
         
         first_diff_results[diff_var] = {
@@ -169,15 +168,15 @@ def perform_adf_tests():
                               for result in first_diff_results.values())
     
     if log_level_non_stationary and first_diff_stationary:
-        print("✅ All log-level series are NON-STATIONARY")
-        print("✅ All first-difference series are STATIONARY")
-        print("\n📋 VAR MODEL RECOMMENDATIONS:")
+        print("All log-level series are NON-STATIONARY")
+        print("All first-difference series are STATIONARY")
+        print("\nVAR MODEL RECOMMENDATIONS:")
         print("1. Use first-difference series for VAR model")
         print("2. Test for cointegration relationships")
         print("3. Consider VECM (Vector Error Correction Model) if cointegrated")
     else:
-        print("⚠️  Mixed stationarity results - need further analysis")
-        print("📋 VAR MODEL RECOMMENDATIONS:")
+        print("Mixed stationarity results - need further analysis")
+        print("VAR MODEL RECOMMENDATIONS:")
         print("1. Use appropriate transformation based on stationarity")
         print("2. Consider mixed VAR model")
         print("3. Test for cointegration if some series are I(1)")
@@ -221,7 +220,7 @@ def create_adf_visualization(df, log_vars):
     
     plt.tight_layout()
     plt.savefig('data/adf_test_visualization.png', dpi=300, bbox_inches='tight')
-    print("✅ ADF test visualization saved to: data/adf_test_visualization.png")
+    print("ADF test visualization saved to: data/adf_test_visualization.png")
     plt.show()
 
 def save_adf_results(summary_df, log_level_results, first_diff_results):
@@ -229,7 +228,7 @@ def save_adf_results(summary_df, log_level_results, first_diff_results):
     
     # Save summary table
     summary_df.to_csv('data/adf_test_summary.csv', index=False)
-    print("✅ ADF test summary saved to: data/adf_test_summary.csv")
+    print("ADF test summary saved to: data/adf_test_summary.csv")
     
     # Save detailed results
     detailed_results = {
@@ -253,7 +252,7 @@ def save_adf_results(summary_df, log_level_results, first_diff_results):
         
         json.dump(json_results, f, indent=2)
     
-    print("✅ Detailed ADF results saved to: data/adf_detailed_results.json")
+    print("Detailed ADF results saved to: data/adf_detailed_results.json")
 
 def main():
     """Main function"""
@@ -269,7 +268,7 @@ def main():
         print("3. Build appropriate VAR model")
         
     except Exception as e:
-        print(f"❌ Error: {e}")
+        print(f"Error: {e}")
         import traceback
         traceback.print_exc()
 

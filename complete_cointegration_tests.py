@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Complete Johansen Cointegration Tests with Full Results
+Cointegration Tests
 """
 
 import pandas as pd
@@ -170,7 +170,7 @@ def print_complete_johansen_results(result, det_name, lag):
             print("  Result: Fail to reject H0 - No cointegrating relationship")
             max_eigen_result = "Fail to reject H0"
     except AttributeError:
-        print("  ⚠️  Maximum eigenvalue test not available")
+        print("  Maximum eigenvalue test not available")
         max_eigen_result = "Not available"
     
     # Print all trace test results
@@ -192,7 +192,7 @@ def print_complete_johansen_results(result, det_name, lag):
             result_text = "Reject H0" if max_eigen_stat > max_eigen_crit else "Fail to reject H0"
             print(f"  k = {i}: Max Eigen = {max_eigen_stat:.4f}, Critical = {max_eigen_crit:.4f}, {result_text}")
     except AttributeError:
-        print("  ⚠️  Maximum eigenvalue test results not available")
+        print("  Maximum eigenvalue test results not available")
     
     # Cointegrating vectors
     if num_coint > 0 and hasattr(result, 'evec'):

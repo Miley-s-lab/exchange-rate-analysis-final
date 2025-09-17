@@ -1,9 +1,6 @@
 #!/usr/bin/env python3
 """
-Policy Scenario Analysis using VAR Model
-Baseline: 2024Q4
-Scenario 1: RMB appreciation 5% over next two years
-Scenario 2: US CPI additional 2% increase over next two years
+Policy Scenario Analysis
 """
 
 import pandas as pd
@@ -231,7 +228,7 @@ def create_scenario_visualizations(baseline_forecast, scenario1_forecast, scenar
     
     plt.tight_layout()
     plt.savefig('data/scenario_analysis.png', dpi=300, bbox_inches='tight')
-    print("✅ Scenario analysis visualization saved to: data/scenario_analysis.png")
+    print("Scenario analysis visualization saved to: data/scenario_analysis.png")
     plt.show()
 
 def save_scenario_results(baseline_forecast, scenario1_forecast, scenario2_forecast, variables):
@@ -261,7 +258,7 @@ def save_scenario_results(baseline_forecast, scenario1_forecast, scenario2_forec
     
     results_df = pd.DataFrame(results_data)
     results_df.to_csv('data/scenario_analysis_results.csv', index=False)
-    print("✅ Scenario analysis results saved to: data/scenario_analysis_results.csv")
+    print("Scenario analysis results saved to: data/scenario_analysis_results.csv")
     
     # Print summary
     print("\nSCENARIO ANALYSIS SUMMARY (2025Q1-2026Q4):")
@@ -307,7 +304,7 @@ def main():
         return results_df
         
     except Exception as e:
-        print(f"❌ Error in scenario analysis: {e}")
+        print(f"Error in scenario analysis: {e}")
         import traceback
         traceback.print_exc()
         return None
